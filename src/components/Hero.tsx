@@ -287,27 +287,21 @@ export default function Hero({ onNavigate }: HeroProps) {
         ref={heroRef}
         className="relative min-h-screen w-full overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200"
       >
-        {/* Background Image */}
+        {/* Background Image - abadan haly main hero.webp */}
         <picture>
           <source
-            type="image/avif"
-            srcSet="/Images/page-images/abadan haly main hero.jpg"
-          />
-          <source
             type="image/webp"
-            srcSet="/Images/page-images/abadan haly main hero.jpg"
+            srcSet="/Images/page-images/abadan haly main hero.webp"
           />
           <img
-            src="/Images/page-images/abadan haly main hero.jpg"
+            src="/Images/page-images/abadan haly main hero.webp"
             alt="Abadan Haly main hero background"
             className="absolute inset-0 h-full w-full object-cover"
             loading="eager"
             decoding="async"
             fetchPriority="high"
-            onLoad={() => console.log('Background image loaded successfully')}
             onError={(e) => {
-              console.log('Image failed to load, trying fallback');
-              e.currentTarget.src = "/Images/Background_Image.jpg";
+              e.currentTarget.src = "/Images/page-images/abadan haly main hero.jpg";
             }}
           />
         </picture>

@@ -20,8 +20,19 @@ const LoadingSpinner = () => (
   </div>
 );
 
+function getPageFromPath(pathname: string): Page {
+  const p = pathname.replace(/\/$/, '') || '/';
+  if (p === '/') return 'home';
+  if (p === '/gallery') return 'gallery';
+  if (p === '/collaboration') return 'collaboration';
+  if (p === '/about') return 'about';
+  return 'home';
+}
+
 function App() {
-  const [currentPage, setCurrentPage] = useState<Page>('home');
+  const [currentPage, setCurrentPage] = useState<Page>(() =>
+    getPageFromPath(window.location.pathname)
+  );
 
   const skipToMain = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
@@ -31,15 +42,10 @@ function App() {
     }
   };
 
-  // Handle browser back/forward
+  // Handle browser back/forward and sync state with URL
   useEffect(() => {
     const handlePopState = () => {
-      const path = window.location.pathname;
-      if (path === '/') setCurrentPage('home');
-      else if (path === '/gallery') setCurrentPage('gallery');
-      else if (path === '/collaboration') setCurrentPage('collaboration');
-      else if (path === '/about') setCurrentPage('about');
-      // Scroll to top when using browser back/forward
+      setCurrentPage(getPageFromPath(window.location.pathname));
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
