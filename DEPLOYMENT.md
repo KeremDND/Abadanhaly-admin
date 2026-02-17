@@ -2,13 +2,17 @@
 
 ## Vercel (www.abadanhaly.com)
 
-- Push to the connected branch (e.g. `main`). Vercel builds with `npm run build` (base `/`) and deploys the `docs/` output.
+- Push to `main`; Vercel builds with `npm run build` (base `/`) and deploys the `docs/` output.
 - Or run locally: `npx vercel --prod`.
 
 ## GitHub Pages (keremdnd.github.io/Abadanhaly-admin)
 
-1. In the repo: **Settings → Pages**
-2. Under **Build and deployment**, set **Source** to **GitHub Actions** (not “Deploy from a branch”).
-3. Push to `main`. The workflow `.github/workflows/deploy-pages.yml` runs `npm run build:github` (base `/Abadanhaly-admin/`) and deploys to Pages.
+**One-time setup (if the workflow is not in the repo yet):**
 
-The site will be at: https://keremdnd.github.io/Abadanhaly-admin/
+1. On GitHub: **Code** → **Add file** → **Create new file**.
+2. Set the path to: **`.github/workflows/deploy-pages.yml`**
+3. Paste the contents of **`GITHUB_PAGES_WORKFLOW.yml`** from this repo (skip the first 2 comment lines).
+4. Commit to `main`.
+5. Go to **Settings → Pages** → **Build and deployment** → set **Source** to **GitHub Actions**.
+
+After that, every push to `main` will run the workflow and update https://keremdnd.github.io/Abadanhaly-admin/
