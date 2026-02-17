@@ -1,3 +1,5 @@
+# Copy this file to .github/workflows/deploy-pages.yml in your repo (via GitHub UI or CLI with workflow scope)
+# Then set Settings → Pages → Source = GitHub Actions
 # Deploy to GitHub Pages at https://keremdnd.github.io/Abadanhaly-admin/
 name: Deploy to GitHub Pages
 
