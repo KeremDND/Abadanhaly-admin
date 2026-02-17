@@ -20,8 +20,18 @@ const LoadingSpinner = () => (
   </div>
 );
 
+function getPathRelativeToBase(pathname: string): string {
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+  if (!base || base === '/') return pathname;
+  if (pathname === base || pathname.startsWith(base + '/')) {
+    return pathname.slice(base.length) || '/';
+  }
+  return pathname;
+}
+
 function getPageFromPath(pathname: string): Page {
-  const p = pathname.replace(/\/$/, '') || '/';
+  const relative = getPathRelativeToBase(pathname);
+  const p = relative.replace(/\/$/, '') || '/';
   if (p === '/') return 'home';
   if (p === '/gallery') return 'gallery';
   if (p === '/collaboration') return 'collaboration';
@@ -55,7 +65,8 @@ function App() {
 
   const navigate = (page: Page) => {
     setCurrentPage(page);
-    const path = page === 'home' ? '/' : `/${page}`;
+    const base = import.meta.env.BASE_URL || '/';
+    const path = page === 'home' ? base.replace(/\/$/, '') || '/' : `${base.replace(/\/$/, '')}/${page}`;
     window.history.pushState({}, '', path);
     // Scroll to top when navigating to a new page
     window.scrollTo({ top: 0, behavior: 'smooth' });

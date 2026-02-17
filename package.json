@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:github": "VITE_BASE=/Abadanhaly-admin/ vite build",
     "build:images": "node scripts/build-images.mjs",
     "copy:images": "node scripts/copy-images.mjs",
     "create:videos": "node scripts/create-videos.mjs",

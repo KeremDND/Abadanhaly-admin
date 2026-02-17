@@ -27,6 +27,7 @@ dist-ssr
 public/cdn/
 public/data/
 dist/
+docs/
 
 # Environment files
 .env
@@ -44,3 +45,4 @@ dist/
 
 # Social media assets (large video files)
 public/social/
+.env*.local

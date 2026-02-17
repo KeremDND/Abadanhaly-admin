@@ -58,9 +58,9 @@ i18n
     supportedLngs: SUPPORTED_LOCALES,
     lng: getInitialLanguage(),
     
-    // Backend configuration
+    // Backend configuration (respect base path for GitHub Pages)
     backend: {
-      loadPath: '/locales/{{lng}}.json',
+      loadPath: `${import.meta.env.BASE_URL || '/'}locales/{{lng}}.json`,
     },
     
     // Detection configuration
